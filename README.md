@@ -3,7 +3,6 @@
 **Comprehensive Performance Analysis of Classical and Post-Quantum Cryptographic Algorithms**
 
 [![Python](https://img.shields.io/badge/Python-3.10+-blue.svg)](https://www.python.org/)
-[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Docker](https://img.shields.io/badge/Docker-Ready-brightgreen.svg)](Dockerfile)
 
 ---
@@ -53,8 +52,8 @@ This project provides a comprehensive benchmarking tool for comparing the perfor
 
 ```bash
 # Clone the repository
-git clone https://github.com/yourusername/PQC-Project
-cd PQC-Project
+git clone https://github.com/hubertmaka/pq-algorithm-comparison-app.git
+cd pq-algorithm-comparison-app
 
 # Build the Docker image (takes ~10-15 minutes on first build)
 docker build -t pqc-benchmark:latest .
@@ -98,7 +97,8 @@ pip install .
 cd ..
 
 # 4. Install project dependencies
-cd PQC-Project
+git clone https://github.com/hubertmaka/pq-algorithm-comparison-app.git
+cd pq-algorithm-comparison-app
 pip install -r requirements.txt
 
 # 5. Run the application
@@ -110,7 +110,7 @@ streamlit run main.py
 ## 📖 Documentation
 
 - **[User Guide](USER_GUIDE.md)** - Comprehensive usage guide with examples
-- **[Analysis Report](ANALIZA_I_ULEPSZENIA.md)** - Detailed analysis and improvements (Polish)
+- **[Implementation Summary](IMPLEMENTATION_SUMMARY.md)** - What was built and how
 
 ---
 
@@ -166,7 +166,7 @@ Tests real file encryption combining KEM with AES-256-GCM.
 
 ### 4️⃣ Real-World Scenarios
 
-Simulates complete cryptographic applications.
+Simulates complete cryptographic applications. The cryptographic operations are measured, while protocol overhead is modelled with fixed constants.
 
 **Available scenarios:**
 
@@ -191,12 +191,12 @@ Simulates complete cryptographic applications.
 | Category       | Algorithms                  | NIST Status                |
 | -------------- | --------------------------- | -------------------------- |
 | **KEM**        | ML-KEM-512/768/1024 (Kyber) | ✅ Standardized (FIPS 203) |
-|                | BIKE L1/L3/L5               | 🔬 Round 4                 |
-|                | HQC-128/192/256             | 🔬 Round 4                 |
+|                | BIKE L1/L3/L5               | 🔬 Not selected            |
+|                | HQC-128/192/256             | 🔬 Selected in 2025        |
 |                | FrodoKEM-640/976/1344       | 🔬 Alternative             |
 | **Signatures** | ML-DSA-44/65/87 (Dilithium) | ✅ Standardized (FIPS 204) |
 |                | SLH-DSA (SPHINCS+)          | ✅ Standardized (FIPS 205) |
-|                | Falcon-512/1024             | 🔬 Under consideration     |
+|                | Falcon-512/1024 (FN-DSA)    | 🔬 Selected in 2022        |
 
 ---
 
@@ -420,21 +420,9 @@ Contributions are welcome! Please feel free to submit pull requests or open issu
 
 ---
 
-## ⚖️ License
-
-This project is licensed under the MIT License - see the LICENSE file for details.
-
----
-
 ## 📞 Support
 
 - **Documentation:** [User Guide](USER_GUIDE.md)
-
----
-
-## ⭐ Star History
-
-If you find this project useful, please consider giving it a star on GitHub!
 
 ---
 
